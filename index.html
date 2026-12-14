@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merry Christmas, Greg</title>
+<meta name="claude:search" content="An interactive Christmas page with a large decorated tree. Scrolling zooms into each ornament to show a photo and a thank-you message from people on the team. It ends with a message from the whole team and a gallery of every message. A digital Christmas card, guestbook or gratitude wall.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2a0812;--bg2:#47101f;--ink:#fbf3e6;--soft:#e9d6c2;--gold:#e8c46a;--gold2:#b8862e;--green:#1f6b3a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+.script{font-family:"Great Vibes",cursive;font-weight:400;color:var(--gold)}
+.band{padding-block:clamp(40px,7vw,96px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1120px;margin:0 auto}
+button{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#story{position:relative;touch-action:pan-x}
+#stage{position:relative;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(ellipse 70% 55% at 50% 55%,#6a1a2b 0%,var(--bg2) 45%,var(--bg) 100%)}
+#scene{position:absolute;inset:0;width:100%;height:100%}
+.tw1{animation:tw 2.4s ease-in-out infinite}
+.tw2{animation:tw 2.4s ease-in-out .8s infinite}
+.tw3{animation:tw 2.4s ease-in-out 1.6s infinite}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.35}}
+.snow{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.6;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(105vh)}}
+.orn{cursor:pointer}
+.orn:focus{outline:none}
+.orn:focus-visible .ring{stroke:#fff;stroke-width:3}
+#intro{position:absolute;inset:0;transition:opacity .8s;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;padding:clamp(18px,4vh,40px) 16px;pointer-events:none}
+#intro h1{font-size:clamp(34px,6vw,58px)}
+#intro .script{font-size:clamp(30px,5vw,48px);display:block;margin-bottom:-4px}
+#intro p{margin:8px 0 0;color:var(--soft);font-size:16px}
+.hint{font-size:15px;color:var(--soft);display:flex;flex-direction:column;align-items:center;gap:6px}
+.hint i{display:block;width:22px;height:36px;border:2px solid var(--gold);border-radius:12px;position:relative}
+.hint i::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--gold);animation:wheel 1.6s ease-in-out infinite}
+@keyframes wheel{50%{transform:translateY(10px);opacity:.3}}
+.sample{font-size:13px;color:#d8b9a6;opacity:.85}
+#card{position:absolute;inset:0;display:grid;place-items:center;padding:24px 16px;opacity:0;pointer-events:none;transition:opacity .45s ease}
+#card .msg{transform:translateY(14px) scale(.97);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+#card.on .msg{transform:none}
+.nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:16px}
+.nav button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--gold);background:transparent;color:var(--gold);font-size:28px;line-height:1;cursor:pointer}
+.nav button:hover{background:var(--gold);color:var(--bg)}
+.nav button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#start{pointer-events:auto;margin-top:6px;padding:12px 26px;border-radius:999px;border:1.5px solid var(--gold);background:rgba(232,196,106,.12);color:var(--ink);font-size:16px;cursor:pointer}
+#start:hover{background:var(--gold);color:var(--bg)}
+#card.on{pointer-events:auto}
+.msg{max-width:560px;width:100%;text-align:center;background:rgba(32,6,13,.55);border:1px solid rgba(232,196,106,.5);border-radius:28px;padding:clamp(24px,5vw,44px) clamp(20px,4vw,40px)}
+.ph{width:clamp(130px,26vw,190px);aspect-ratio:1;border-radius:50%;margin:0 auto 18px;border:4px solid var(--gold);overflow:hidden;display:grid;place-items:center;font:600 clamp(44px,8vw,64px)/1 "Cormorant Garamond",serif;color:#fff;box-shadow:0 10px 40px rgba(0,0,0,.45)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.msg .pic{display:block;max-width:100%;max-height:min(40vh,400px);width:auto;margin:0 auto 18px;border-radius:18px;border:3px solid var(--gold);box-shadow:0 10px 40px rgba(0,0,0,.45)}
+.msg{max-height:calc(100svh - 32px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y}
+.msg.long blockquote{font-size:clamp(18px,2.4vw,22px)}
+.msg.long .pic{max-height:min(30vh,300px)}
+.msg blockquote{margin:0 0 18px;font:italic 500 clamp(22px,3.4vw,30px)/1.3 "Cormorant Garamond",Georgia,serif}
+.msg h3{font-size:clamp(26px,3.6vw,34px);color:var(--gold)}
+.msg .role{color:var(--soft);font-size:15px;margin-top:4px}
+.msg .count{font-size:14px;color:var(--soft);min-width:60px}
+#dots{position:absolute;right:max(10px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:2px}
+#dots button{width:44px;height:30px;border:0;background:none;display:grid;place-items:center;cursor:pointer;padding:0}
+#dots button span{width:10px;height:10px;border-radius:50%;border:2px solid var(--gold);transition:background .2s,transform .2s}
+#dots button.on span{background:var(--gold);transform:scale(1.3)}
+#dots button:focus-visible{outline:2px solid #fff;border-radius:8px}
+@media(max-width:600px){#dots{display:none}}
+</style>
+
+<section id="story" aria-label="Gratitude tree">
+ <div id="stage">
+  <svg id="scene" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Decorated Christmas tree; each large ornament holds a message from the team">
+   <defs>
+    <linearGradient id="gL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f8a4c"/><stop offset="1" stop-color="#145232"/></linearGradient>
+    <linearGradient id="gD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#11402a"/><stop offset="1" stop-color="#0a2c1c"/></linearGradient>
+    <radialGradient id="halo"><stop offset="0" stop-color="#ffd98a" stop-opacity=".35"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="bulb"><stop offset="0" stop-color="#fffbe8"/><stop offset=".35" stop-color="#ffd780" stop-opacity=".85"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
+    <linearGradient id="goldg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset=".5" stop-color="#e8c46a"/><stop offset="1" stop-color="#a8741f"/></linearGradient>
+    <radialGradient id="o-red" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ff8b8b"/><stop offset=".45" stop-color="#c8102e"/><stop offset="1" stop-color="#5c0614"/></radialGradient>
+    <radialGradient id="o-gold" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff4c4"/><stop offset=".45" stop-color="#e0b04a"/><stop offset="1" stop-color="#7a5310"/></radialGradient>
+    <radialGradient id="o-wine" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#e88aa8"/><stop offset=".45" stop-color="#8e1f45"/><stop offset="1" stop-color="#3a0618"/></radialGradient>
+    <radialGradient id="o-silver" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#c9d1db"/><stop offset="1" stop-color="#5d6875"/></radialGradient>
+    <radialGradient id="o-blue" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#a9d2ff"/><stop offset=".45" stop-color="#2b63b8"/><stop offset="1" stop-color="#0d2552"/></radialGradient>
+    <clipPath id="half"><rect x="300" y="0" width="300" height="800"/></clipPath>
+   </defs>
+   <g id="cam">
+    <ellipse cx="300" cy="420" rx="330" ry="380" fill="url(#halo)"/>
+    <g id="tree"></g>
+    <g id="deco"></g>
+    <g id="lights"></g>
+    <g id="orns"></g>
+    <g id="top"></g>
+   </g>
+  </svg>
+  <div id="snowbox" aria-hidden="true"></div>
+  <div id="intro">
+   <div>
+    <span class="script">Thank you</span>
+    <h1>for this 2026</h1>
+    <p>For Greg, from the whole team</p>
+   </div>
+   <div class="hint"><button id="start">Open the ornaments</button>Scroll, use the arrow keys or tap an ornament</div>
+  </div>
+  <div id="card" aria-live="polite"></div>
+  <nav id="dots" aria-label="Go to an ornament"></nav>
+ </div>
+</section>
+
+<style>
+#final{background:var(--bg);text-align:center}
+#final h2{font-size:clamp(34px,5.5vw,52px)}
+#final .script{font-size:clamp(34px,5vw,50px);display:block}
+.letter{max-width:640px;margin:22px auto 0;font:500 clamp(20px,2.6vw,24px)/1.5 "Cormorant Garamond",Georgia,serif;color:var(--soft)}
+.wish{margin-top:26px;font:600 clamp(22px,3vw,28px)/1.3 "Cormorant Garamond",serif;color:var(--gold)}
+#all{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px;margin-top:48px;text-align:center}
+#all{align-items:stretch}
+#all button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;background:#3a0c18;border:1px solid rgba(232,196,106,.35);border-radius:22px;padding:22px 18px;transition:transform .2s,border-color .2s}
+#all button:hover{transform:translateY(-3px);border-color:var(--gold)}
+#all button:focus-visible{outline:2px solid #fff}
+#all .ph{width:96px;font-size:36px;margin-bottom:12px;border-width:3px;box-shadow:none}
+#all .pic{display:block;width:100%;height:210px;object-fit:cover;object-position:50% 35%;border-radius:14px;margin-bottom:12px}
+#all b{display:block;font:600 22px/1.2 "Cormorant Garamond",serif;color:var(--gold)}
+#all small{display:block;color:var(--soft);font-size:14px}
+#all q{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden;margin-top:10px;font:italic 500 18px/1.4 "Cormorant Garamond",serif}
+#all .more{margin-top:auto;padding-top:12px;font-size:14px;color:var(--gold)}
+#all .pend{margin-top:10px;font:italic 500 17px/1.4 "Cormorant Garamond",serif;color:var(--soft);opacity:.8}
+footer{padding:28px 16px 40px;text-align:center;color:#d8b9a6;font-size:14px}
+</style>
+
+<section id="final" class="band">
+ <div class="wrap">
+  <span class="script">From the heart</span>
+  <h2>Thank you for helping us grow</h2>
+  <p class="letter">Thank you for your generosity, your trust and every sign of support this year. Your gesture reminded us that we work for someone who also thinks of us. Every ornament on this tree carries the names of people you have looked after in 2026.</p>
+  <p class="wish">Merry Christmas and a 2027 full of blessings and success</p>
+  <div id="all"></div>
+ </div>
+</section>
+<footer>With love, your team · Christmas 2026</footer>
+
+<script>
+{
+const P = [
+ {n:"Vanesa Aguilar and Alexander Alas", r:"Cutting", f:"fotos/1.jpeg", c:"red",
+  m:"Thank you, from the bottom of our hearts, for the Christmas bonus. We wish you a very merry Christmas."},
+ {n:"Ricardo Martínez and Juan Francisco", r:"Offset Printing", f:"fotos/2.jpeg", c:"gold",
+  m:"Thank you, from the bottom of our hearts, for your generosity. May God always bless you. Merry Christmas and a prosperous New Year!"},
+ {n:"Rodolfo Martínez and Susana Ríos", r:"Quality", f:"fotos/3.jpeg", c:"wine",
+  m:"Thank you for always thinking of your employees and for your big heart. Merry Christmas and many blessings!"},
+ {n:"Roxana Villalta and Verónica Barahona", r:"Quality", f:"fotos/4.jpeg", c:"silver",
+  m:"Thank you for everything you have done for us during this time. We wish you a merry Christmas and a prosperous New Year. Blessings to you and your whole family."},
+ {n:"Erick Hernández", r:"Heat Transfer", f:"fotos/5.jpeg", c:"blue",
+  m:"Thank you for everything you have done for us and for always giving us the support we need. Merry Christmas!"},
+ {n:"Carlos Rodríguez and David Oporto", r:"Flexography", f:"fotos/6.jpeg", c:"gold",
+  m:"Thank you so much for your generosity and for the support you have given us throughout this year. We truly appreciate that you always think of your team. We wish you a merry Christmas and a 2027 full of success and blessings."},
+ {n:"Irvin Pacheco", r:"Prepress", f:"fotos/7.jpeg", c:"red",
+  m:"Thank you so much for everything. I wish you and your whole family a merry Christmas and a prosperous New Year. Blessings!"},
+ {n:"Fátima Zepeda", r:"Reception", f:"fotos/8.jpeg", c:"wine",
+  m:"Thank you so much, Greg, for everything we received from you in 2026 and for always thinking of your team. Blessings to you and your family. Merry Christmas and Happy New Year!"},
+ {n:"Carolina Reyes", r:"Billing", f:"fotos/9.jpeg", c:"silver",
+  m:"Hi, Greg! First of all, I want to wish you countless blessings for you and your whole family. Thank you for the huge blessing you gave us with the full Christmas bonus, and for keeping this company standing even when it isn't easy. May God multiply your blessings and bless you always."},
+ {n:"Office 2", r:"Planning", f:"fotos/10.jpeg", c:"blue",
+  m:"Hi, Greg! We are so grateful for the full Christmas bonus. Endless thanks! May God bless you for your big heart. Merry Christmas and a prosperous 2027!"},
+ {n:"Office 1", r:"Administration", f:"fotos/11.jpeg", c:"gold",
+  m:"Thank you, Greg. We are so happy and grateful to be part of this great company. We want to express our sincere gratitude for the support, trust and opportunities you have given us this year. Gestures like this motivate us to keep giving our best and to keep growing together. We truly value that our effort is recognized, and we feel fortunate to be part of this team. We wish you a merry Christmas, full of joy and special moments with your loved ones, and a prosperous New Year full of health, success and new blessings. Thank you so much for everything!"}
+];
+const POS = [[300,232],[250,330],[358,342],[206,450],[300,428],[398,458],[300,520],[172,580],[266,560],[356,592],[438,574]];
+const NS = "http://www.w3.org/2000/svg";
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ini = n => n.split(/\s+/).slice(0,2).map(w=>w[0]).join("").toUpperCase();
+const bgOf = {red:"#c8102e",gold:"#c8962f",wine:"#8e1f45",silver:"#7f8a98",blue:"#2b63b8"};
+const photo = p => p.f ? `<img class="pic" src="${esc(p.f)}" alt="${esc(p.n)}">` : `<div class="ph" style="background:radial-gradient(circle at 35% 30%,#ffffff55,${bgOf[p.c]} 55%,#00000066)">${esc(ini(p.n))}</div>`;
+
+// ---- tree ----
+const tiers = [[110,262,112],[188,382,172],[298,512,228],[418,652,272]];
+let shape = "";
+const tierPath = ([ty,by,hw]) => {
+  let d = `M300 ${ty} C ${300-hw*.35} ${ty+(by-ty)*.45}, ${300-hw*.8} ${by-(by-ty)*.18}, ${300-hw} ${by}`;
+  const n = Math.max(4, Math.round(hw/28));
+  for (let i=0;i<n;i++){ const x0=300-hw+i*2*hw/n, x1=x0+2*hw/n; d += ` Q ${(x0+x1)/2} ${by+16} ${x1} ${by}`; }
+  return d + ` C ${300+hw*.8} ${by-(by-ty)*.18}, ${300+hw*.35} ${ty+(by-ty)*.45}, 300 ${ty} Z`;
+};
+let tree = `<rect x="280" y="640" width="40" height="70" rx="4" fill="#5a3420"/><rect x="300" y="640" width="20" height="70" fill="#3e2213"/>`;
+for (let i=tiers.length-1;i>=0;i--){
+  const d = tierPath(tiers[i]);
+  tree += `<path d="${d}" fill="url(#gL)"/><path d="${d}" fill="url(#gD)" clip-path="url(#half)" opacity=".55"/>`;
+  // needle texture strokes
+  const [ty,by,hw]=tiers[i];
+  for (let k=0;k<26;k++){ const y=ty+40+Math.random()*(by-ty-40); const w=hw*(y-ty)/(by-ty); const x=300+(Math.random()*2-1)*w*.85;
+    tree += `<path d="M${x.toFixed(1)} ${y.toFixed(1)} q 8 8 16 6" stroke="#3fa35d" stroke-width="2" fill="none" opacity=".5" stroke-linecap="round"/>`; }
+}
+// presents
+const gifts=[[170,660,70,52,"#c8102e","#e8c46a"],[236,672,52,40,"#e8c46a","#c8102e"],[372,664,64,48,"#2b63b8","#fff1b8"],[430,676,48,36,"#8e1f45","#e8c46a"]];
+for (const [x,y,w,h,c,r] of gifts){ tree += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${c}"/><rect x="${x+w/2-5}" y="${y}" width="10" height="${h}" fill="${r}"/><rect x="${x}" y="${y+h*.35}" width="${w}" height="8" fill="${r}"/><path d="M${x+w/2} ${y} c -18 -18 -26 2 0 0 c 18 -18 26 2 0 0" stroke="${r}" stroke-width="4" fill="none"/>`; }
+tree += `<ellipse cx="300" cy="716" rx="240" ry="14" fill="#000" opacity=".25"/>`;
+$("#tree").innerHTML = tree;
+
+// garlands + small baubles
+let deco = "";
+const gar = [[150,214,92],[262,330,150],[372,452,205],[490,590,250]];
+for (const [y0,y1,hw] of gar){
+  deco += `<path d="M${300-hw} ${y0+ (y1-y0)*.15} Q 300 ${y1+20} ${300+hw*.95} ${y0}" stroke="url(#goldg)" stroke-width="4" fill="none" stroke-dasharray="1 9" stroke-linecap="round"/>`;
+}
+const small = [[275,180,"#e8c46a"],[330,200,"#c8102e"],[220,300,"#c9d1db"],[395,290,"#e8c46a"],[160,410,"#c8102e"],[255,395,"#2b63b8"],[450,410,"#c9d1db"],[340,500,"#e8c46a"],[130,520,"#2b63b8"],[480,520,"#c8102e"],[215,620,"#e8c46a"],[400,630,"#c9d1db"],[520,630,"#e8c46a"],[90,630,"#c8102e"]];
+for (const [x,y,c] of small) deco += `<circle cx="${x}" cy="${y}" r="9" fill="${c}"/><circle cx="${x-3}" cy="${y-3}" r="3" fill="#fff" opacity=".6"/>`;
+$("#deco").innerHTML = deco;
+
+// lights
+let L = "";
+let li = 0;
+for (const [ty,by,hw] of tiers){
+  for (let k=0;k<14;k++){ const y=ty+30+Math.random()*(by-ty-30); const w=hw*(y-ty)/(by-ty); const x=300+(Math.random()*2-1)*w*.9;
+    L += `<g class="tw${1+li++%3}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="11" fill="url(#bulb)"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.6" fill="#fffbe8"/></g>`; }
+}
+$("#lights").innerHTML = L;
+
+// star
+const sp=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?16:38;sp.push(`${(300+r*Math.cos(a)).toFixed(1)},${(98+r*Math.sin(a)).toFixed(1)}`)}
+$("#top").innerHTML = `<circle cx="300" cy="98" r="80" fill="url(#bulb)" opacity=".8"/><polygon points="${sp.join(" ")}" fill="url(#goldg)" stroke="#a8741f" stroke-width="2"/>`;
+
+// interactive ornaments
+$("#orns").innerHTML = P.map((p,i)=>{const [x,y]=POS[i];return `<g class="orn" data-i="${i}" tabindex="0" role="button" aria-label="Open the ornament from ${esc(p.n)}">
+ <path d="M${x} ${y-34} q -6 -10 0 -16 q 6 6 0 16" stroke="#e8c46a" stroke-width="2" fill="none"/>
+ <rect x="${x-7}" y="${y-30}" width="14" height="9" rx="2" fill="url(#goldg)"/>
+ <circle class="ring" cx="${x}" cy="${y}" r="23" fill="url(#o-${p.c})" stroke="#00000033" stroke-width="1"/>
+ <path d="M${x-14} ${y-6} a 16 16 0 0 1 10 -12" stroke="#fff" stroke-width="3" fill="none" opacity=".7" stroke-linecap="round"/>
+</g>`}).join("");
+
+// snow
+$("#snowbox").innerHTML = Array.from({length:40},()=>`<i class="snow" style="left:${(Math.random()*100).toFixed(1)}%;animation-duration:${(8+Math.random()*10).toFixed(1)}s;animation-delay:-${(Math.random()*18).toFixed(1)}s;width:${(3+Math.random()*5).toFixed(1)}px;height:auto;aspect-ratio:1;opacity:${(.3+Math.random()*.5).toFixed(2)}"></i>`).join("");
+
+// dots + gallery
+$("#dots").innerHTML = P.map((p,i)=>`<button data-i="${i}" aria-label="${esc(p.n)}"><span></span></button>`).join("");
+$("#all").innerHTML = P.map((p,i)=>`<button data-i="${i}">${photo(p)}<b>${esc(p.n)}</b><small>${esc(p.r)}</small>${p.m?`<q>${esc(p.m)}</q>`:`<span class="pend">Message coming soon</span>`}<span class="more">Open their ornament ›</span></button>`).join("");
+
+// ---- step story (one gesture = one sphere) ----
+const story = $("#story"), cam = $("#cam"), card = $("#card"), intro = $("#intro");
+const N = P.length, S0 = .8, CY0 = 350, SMAX = 42;
+const ease = t => t<.5 ? 4*t*t*t : 1-((-2*t+2)**3)/2;
+const cl = (v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const dots = [...document.querySelectorAll("#dots button")];
+let cur = 0, busy = false;
+const camAt = (i,z) => { // i: 1..N ornament, z 0..1
+  if (!i) return [S0,300,CY0];
+  const [ox,oy] = POS[i-1]; const m = Math.min(1,z*1.4);
+  return [S0+(SMAX-S0)*z**2.2, 300+(ox-300)*m, CY0+(oy-CY0)*m];
+};
+const setCam = ([s,cx,cy]) => cam.setAttribute("transform",`translate(300 400) scale(${s.toFixed(4)}) translate(${-cx} ${-cy})`);
+const renderCard = i => {
+  const p = P[i-1];
+  card.innerHTML = `<div class="msg${p.m.length>220?" long":""}">${photo(p)}${p.m?`<blockquote>“${esc(p.m)}”</blockquote>`:""}<h3>${esc(p.n)}</h3><div class="role">${esc(p.r)}</div>
+   <div class="nav"><button id="prev" aria-label="Previous">‹</button><span class="count">${i} of ${N}</span><button id="next" aria-label="Next">›</button></div></div>`;
+};
+const camState = i => i ? [SMAX, POS[i-1][0], POS[i-1][1]] : [S0, 300, CY0];
+const sine = t => .5 - .5*Math.cos(Math.PI*t);
+// one continuous camera path: zoom in log space, with a gentle "lift" between two spheres
+const camPath = (A, B, e, lift) => {
+  const ls = Math.log(A[0]) + (Math.log(B[0]) - Math.log(A[0]))*e - lift*Math.sin(Math.PI*e);
+  const w = lift ? sine(e) : sine(Math.min(1, e*1.35));
+  const wB = (!lift && A[0] > B[0]) ? sine(Math.max(0, e*1.35 - .35)) : w; // zooming out: re-centre late
+  return [Math.exp(ls), A[1] + (B[1]-A[1])*wB, A[2] + (B[2]-A[2])*wB];
+};
+let showT = 0;
+const go = (to) => {
+  to = cl(to,0,N);
+  if (busy || to===cur) return;
+  const from = cur; cur = to; busy = true;
+  dots.forEach((d,j)=>d.classList.toggle("on", j===to-1));
+  card.classList.remove("on"); card.style.opacity = 0;
+  intro.style.opacity = to ? 0 : 1;
+  const both = from && to;
+  const A = camState(from), B = camState(to);
+  const lift = both ? Math.log(SMAX/2.6) : 0;
+  const dur = reduce ? 1 : (both ? 2400 : 2000);
+  const t0 = performance.now() + (from ? 180 : 0); // let the message fade first
+  let shown = false;
+  const step = now => {
+    const u = cl((now-t0)/dur);
+    setCam(camPath(A, B, ease(u), lift));
+    if (to && !shown && u > .82){ shown = true; renderCard(to); card.classList.add("on"); card.style.opacity = 1; }
+    if (u < 1) requestAnimationFrame(step);
+    else setTimeout(()=>{ busy = false; }, 200);
+  };
+  requestAnimationFrame(step);
+};
+const next = () => { if (cur < N) go(cur+1); else document.getElementById("final").scrollIntoView({behavior: reduce?"auto":"smooth"}); };
+const prev = () => go(cur-1);
+const inStory = () => scrollY < 8;
+let acc = 0, accT = 0;
+addEventListener("wheel", e => {
+  if (!inStory()) return;
+  if (e.deltaY < 0 && cur === 0) return;
+  e.preventDefault();
+  if (busy) { acc = 0; return; }
+  const now = performance.now(); if (now - accT > 300) acc = 0; accT = now;
+  acc += e.deltaY;
+  if (acc > 60) { acc = 0; next(); } else if (acc < -60) { acc = 0; prev(); }
+}, {passive:false});
+let ty = null;
+const scrollBox = e => { const m = e.target.closest && e.target.closest(".msg"); return m && m.scrollHeight > m.clientHeight + 2; };
+story.addEventListener("touchstart", e => { ty = scrollBox(e) ? null : e.touches[0].clientY; }, {passive:true});
+story.addEventListener("touchmove", e => { if (inStory() && !scrollBox(e)) e.preventDefault(); }, {passive:false});
+story.addEventListener("touchend", e => {
+  if (ty === null) return; const dy = ty - e.changedTouches[0].clientY; ty = null;
+  if (Math.abs(dy) < 40 || busy) return; dy > 0 ? next() : prev();
+});
+addEventListener("keydown", e => {
+  if (!inStory() || e.target.closest("input,textarea")) return;
+  if (["ArrowDown","PageDown"," ","ArrowRight"].includes(e.key)) { e.preventDefault(); next(); }
+  else if (["ArrowUp","PageUp","ArrowLeft"].includes(e.key) && cur > 0) { e.preventDefault(); prev(); }
+});
+document.addEventListener("click", e => {
+  if (e.target.closest("#next")) return next();
+  if (e.target.closest("#prev")) return prev();
+  if (e.target.closest("#start")) return next();
+  const t = e.target.closest("[data-i]");
+  if (!t) return;
+  const i = +t.dataset.i + 1;
+  if (!inStory()) { scrollTo({top:0, behavior: reduce?"auto":"smooth"}); setTimeout(()=>go(i), reduce?0:700); } else go(i);
+});
+$("#orns").addEventListener("keydown", e => { if ((e.key==="Enter") && e.target.dataset.i){ e.preventDefault(); go(+e.target.dataset.i+1); } });
+setCam(camAt(0,0));
+}
+</script>
+</body>
+</html>
